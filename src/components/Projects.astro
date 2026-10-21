@@ -1,0 +1,38 @@
+---
+import { projects } from '../data/projects';
+import type { Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+import ProjectCard from './ProjectCard.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section class="section" id="projects" aria-labelledby="projects-title">
+  <div class="container">
+    <header class="section-header" data-reveal>
+      <p class="mono eyebrow">{t('projects.eyebrow')}</p>
+      <h2 class="section-title" id="projects-title">{t('projects.title')}</h2>
+      <p class="section-intro">{t('projects.intro')}</p>
+    </header>
+
+    <div class="project-list">
+      {projects.map((project) => <ProjectCard project={project} lang={lang} />)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-header {
+    margin-bottom: var(--space-12);
+  }
+
+  .project-list {
+    display: grid;
+    gap: var(--space-8);
+  }
+</style>

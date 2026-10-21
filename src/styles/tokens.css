@@ -1,0 +1,56 @@
+/* Design tokens: the single source for color, type, space and motion. */
+:root {
+  /* Color */
+  --color-bg: #111318;
+  --color-surface: #181b22;
+  --color-surface-2: #20242d;
+  --color-line: #2b303b;
+  --color-line-strong: #434a58;
+  --color-text: #f3f2ec;
+  --color-muted: #a6a9b3; /* ~7.5:1 on --color-bg */
+  --color-accent: #c6ff4d;
+  --color-accent-ink: #111318; /* text placed on the accent */
+  --color-focus: #c6ff4d;
+
+  /* Type */
+  --font-display: 'Sora', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --text-xl: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem);
+  --text-2xl: clamp(2.5rem, 1.4rem + 4.6vw, 5rem);
+  --text-hero: clamp(3rem, 1.2rem + 8.4vw, 9.5rem);
+
+  /* Space */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+  --section-space: clamp(4rem, 3rem + 6vw, 8rem);
+  --gutter: 16px;
+  --container: 1200px;
+
+  /* Shape & layers */
+  --radius: 2px; /* deliberately sharp: editorial, not card-based */
+  --header-h: 4.25rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 180ms;
+  --dur-base: 420ms;
+  --dur-slow: 900ms;
+}
+
+/* Dark is the only theme; keep color-scheme honest for form controls and scrollbars. */
+:root {
+  color-scheme: dark;
+}

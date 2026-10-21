@@ -1,0 +1,80 @@
+---
+import '../styles/global.css';
+import { site } from '../config/site';
+import { languages, defaultLang, ui, type Lang } from '../i18n/ui';
+import { switchLangPath, useTranslations } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+}
+
+const { lang, title, description } = Astro.props;
+const t = useTranslations(lang);
+const pageTitle = title ?? t('meta.title');
+const pageDescription = description ?? ui[lang]['meta.description'];
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const localeTag = languages[lang].locale.replace('-', '_');
+const languageCodes = Object.keys(languages) as Lang[];
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Enables reveal animations only when JS runs; content stays visible otherwise. -->
+    <script is:inline>document.documentElement.classList.add('js');</script>
+
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <meta name="author" content={site.name} />
+    <meta name="theme-color" content="#111318" />
+    <link rel="canonical" href={canonical} />
+
+    {
+      languageCodes.map((code) => (
+        <link
+          rel="alternate"
+          hreflang={code}
+          href={new URL(switchLangPath(Astro.url.pathname, code), Astro.site)}
+        />
+      ))
+    }
+    <link rel="alternate" hreflang="x-default" href={new URL(`/${defaultLang}/`, Astro.site)} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={localeTag} />
+    {
+      languageCodes
+        .filter((code) => code !== lang)
+        .map((code) => (
+          <meta property="og:locale:alternate" content={languages[code].locale.replace('-', '_')} />
+        ))
+    }
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@400;600;700;800&display=swap"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t('a11y.skip')}</a>
+    <slot />
+    <script>
+      import '../scripts/main';
+    </script>
+  </body>
+</html>

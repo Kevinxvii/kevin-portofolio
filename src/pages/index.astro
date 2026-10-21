@@ -1,0 +1,6 @@
+---
+import { defaultLang } from '../i18n/ui';
+
+// Root has no content of its own: send visitors to the default language.
+return Astro.redirect(`/${defaultLang}/`);
+---

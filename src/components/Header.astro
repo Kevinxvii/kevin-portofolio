@@ -1,0 +1,145 @@
+---
+import { site } from '../config/site';
+import type { Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href={`/${lang}/`} aria-label={t('a11y.home')}>
+      <span class="brand-mark" aria-hidden="true">{site.brand}</span>
+      <span class="brand-name">{site.name}</span>
+    </a>
+
+    <nav class="site-nav" aria-label={t('a11y.mainNav')}>
+      <ul>
+        <li><a href="#projects">{t('nav.projects')}</a></li>
+        <li><a href="#services">{t('nav.services')}</a></li>
+        <li><a href="#about">{t('nav.about')}</a></li>
+        <li><a class="nav-cta" href="#contact">{t('nav.cta')}</a></li>
+      </ul>
+    </nav>
+
+    <LanguageSwitcher current={lang} />
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .header-inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: var(--space-3) var(--space-4);
+    padding-block: var(--space-3);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-width: 0;
+    text-decoration: none;
+  }
+
+  .brand-mark {
+    display: grid;
+    place-items: center;
+    height: 2.5rem;
+    padding-inline: var(--space-2);
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    flex-shrink: 0;
+  }
+
+  .brand-name {
+    font-weight: 600;
+    font-size: var(--text-sm);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .site-nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .site-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+    text-decoration: none;
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+
+  .site-nav a:hover {
+    color: var(--color-text);
+  }
+
+  .site-nav .nav-cta {
+    padding-inline: var(--space-4);
+    border: 1px solid var(--color-accent);
+    color: var(--color-accent);
+    transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  }
+
+  .site-nav .nav-cta:hover {
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+
+  .site-header > .header-inner > :global(.lang-switch) {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .brand {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  @media (min-width: 860px) {
+    .header-inner {
+      grid-template-columns: auto 1fr auto;
+    }
+
+    .site-nav {
+      grid-column: 2;
+      grid-row: 1;
+      justify-self: end;
+    }
+
+    .site-header > .header-inner > :global(.lang-switch) {
+      grid-column: 3;
+    }
+  }
+</style>

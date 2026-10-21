@@ -1,0 +1,317 @@
+---
+import { site } from '../config/site';
+import type { Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section class="hero" id="top">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="mono eyebrow" data-hero-in style="--d: 0ms">{t('hero.eyebrow')}</p>
+      <h1 class="hero-title">
+        <span class="line" data-hero-in style="--d: 80ms">{t('hero.title')}</span>
+      </h1>
+      <p class="hero-text" data-hero-in style="--d: 220ms">{t('hero.copy')}</p>
+
+      <div class="hero-actions" data-hero-in style="--d: 320ms">
+        <a class="btn btn-primary" href="#projects">{t('hero.ctaProjects')} <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="#contact">{t('hero.ctaContact')}</a>
+      </div>
+    </div>
+
+    <div class="hero-scene" aria-hidden="true" data-tilt data-hero-in style="--d: 200ms">
+      <div class="float">
+        <div class="tilt">
+          <div class="cube">
+            <span class="face front"></span>
+            <span class="face back"></span>
+            <span class="face right"></span>
+            <span class="face left"></span>
+            <span class="face top"></span>
+            <span class="face bottom"></span>
+          </div>
+        </div>
+      </div>
+      <span class="floor-shadow"></span>
+    </div>
+
+    <ul class="hero-meta mono" aria-label={site.name}>
+      <li data-hero-in style="--d: 420ms">01 — {t('hero.meta1')}</li>
+      <li data-hero-in style="--d: 480ms">02 — {t('hero.meta2')}</li>
+      <li data-hero-in style="--d: 540ms">03 — {t('hero.meta3')}</li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    padding-block: clamp(3rem, 2rem + 4vw, 6rem) var(--space-12);
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    display: grid;
+    gap: var(--space-12);
+    align-items: center;
+  }
+
+  .hero-copy {
+    min-width: 0;
+  }
+
+  .hero-title {
+    font-size: var(--text-hero);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+    max-width: 11ch;
+  }
+
+  .hero-title .line {
+    display: inline-block;
+  }
+
+  .hero-text {
+    margin-top: var(--space-8);
+    max-width: 46ch;
+    color: var(--color-muted);
+    font-size: var(--text-md);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-10, 2.5rem);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 3rem;
+    padding: 0 var(--space-6);
+    border: 1px solid var(--color-accent);
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      transform var(--dur-fast) var(--ease-out),
+      background-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out);
+  }
+
+  .btn span {
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+
+  .btn:hover span {
+    transform: translateX(4px);
+  }
+
+  .btn:active {
+    transform: translateY(1px);
+  }
+
+  .btn-primary {
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+
+  .btn-primary:hover {
+    background: transparent;
+    color: var(--color-accent);
+  }
+
+  .btn-ghost {
+    color: var(--color-text);
+    border-color: var(--color-line-strong);
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--color-text);
+  }
+
+  /* ---------- 3D object (CSS only) ---------- */
+
+  .hero-scene {
+    position: relative;
+    --s: clamp(140px, 22vw, 230px);
+    --half: calc(var(--s) / 2);
+    display: grid;
+    place-items: center;
+    height: calc(var(--s) * 1.5);
+    perspective: 1100px;
+  }
+
+  .float,
+  .tilt,
+  .cube {
+    transform-style: preserve-3d;
+  }
+
+  .float {
+    animation: float 7s var(--ease-in-out) infinite;
+  }
+
+  .tilt {
+    transform: rotateX(var(--rx, -12deg)) rotateY(var(--ry, 18deg));
+    transition: transform 600ms var(--ease-out);
+  }
+
+  .cube {
+    position: relative;
+    width: var(--s);
+    height: var(--s);
+    animation: spin 22s linear infinite;
+  }
+
+  .face {
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgb(243 242 236 / 0.14);
+    backface-visibility: visible;
+  }
+
+  .front {
+    transform: translateZ(var(--half));
+    background:
+      linear-gradient(135deg, rgb(255 255 255 / 0.35), transparent 45%),
+      linear-gradient(160deg, #d8ff7a, var(--color-accent) 55%, #9fdc2a);
+  }
+
+  .back {
+    transform: rotateY(180deg) translateZ(var(--half));
+    background: linear-gradient(200deg, #2a2f3a, #15181f);
+  }
+
+  .right {
+    transform: rotateY(90deg) translateZ(var(--half));
+    background: linear-gradient(180deg, #20242d, #0d0f14);
+  }
+
+  .left {
+    transform: rotateY(-90deg) translateZ(var(--half));
+    background: linear-gradient(180deg, #3a4150, #1b1f28);
+  }
+
+  .top {
+    transform: rotateX(90deg) translateZ(var(--half));
+    background: radial-gradient(circle at 30% 25%, #f3f2ec, #a6a9b3 60%, #4b5160);
+  }
+
+  .bottom {
+    transform: rotateX(-90deg) translateZ(var(--half));
+    background: #0b0c10;
+  }
+
+  .floor-shadow {
+    position: absolute;
+    bottom: 0;
+    width: calc(var(--s) * 0.9);
+    height: 1.25rem;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(0 0 0 / 0.7), transparent);
+    filter: blur(6px);
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-8);
+    margin-top: var(--space-12);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-line);
+    list-style: none;
+    padding-inline: 0;
+  }
+
+  .hero-meta li {
+    color: var(--color-muted);
+  }
+
+  /* Intro entrance: opacity and transform only, so nothing shifts layout. */
+  .js [data-hero-in] {
+    animation: hero-in var(--dur-slow) var(--ease-out) both;
+    animation-delay: var(--d, 0ms);
+  }
+
+  @keyframes hero-in {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes spin {
+    from {
+      transform: rotateX(0) rotateY(0);
+    }
+    to {
+      transform: rotateX(360deg) rotateY(360deg);
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+    50% {
+      translate: 0 -14px;
+    }
+  }
+
+  @media (min-width: 860px) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      grid-template-areas:
+        'copy scene'
+        'meta meta';
+    }
+
+    .hero-copy {
+      grid-area: copy;
+    }
+
+    .hero-scene {
+      grid-area: scene;
+    }
+
+    .hero-meta {
+      grid-area: meta;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .float,
+    .cube {
+      animation: none;
+    }
+
+    .cube {
+      transform: rotateX(-18deg) rotateY(28deg);
+    }
+
+    .js [data-hero-in] {
+      animation: none;
+    }
+  }
+
+  @media (hover: none) {
+    .tilt {
+      transform: rotateX(-12deg) rotateY(18deg);
+    }
+  }
+</style>

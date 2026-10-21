@@ -1,0 +1,77 @@
+---
+import type { Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const services = [1, 2, 3] as const;
+---
+
+<section class="section" id="services" aria-labelledby="services-title">
+  <div class="container">
+    <header class="services-header" data-reveal>
+      <p class="mono eyebrow">{t('services.eyebrow')}</p>
+      <h2 class="section-title" id="services-title">{t('services.title')}</h2>
+      <p class="section-intro">{t('services.intro')}</p>
+    </header>
+
+    <ol class="service-list">
+      {
+        services.map((n) => (
+          <li class="service" data-reveal>
+            <span class="mono service-index">0{n}</span>
+            <h3 class="service-title">{t(`services.${n}.title`)}</h3>
+            <p class="service-copy">{t(`services.${n}.copy`)}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .services-header {
+    margin-bottom: var(--space-12);
+  }
+
+  .service-list {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .service {
+    display: grid;
+    gap: var(--space-3);
+    padding-block: var(--space-8);
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .service-index {
+    color: var(--color-accent);
+  }
+
+  .service-title {
+    font-size: var(--text-lg);
+    max-width: 24ch;
+  }
+
+  .service-copy {
+    color: var(--color-muted);
+    max-width: 56ch;
+  }
+
+  @media (min-width: 860px) {
+    .service {
+      grid-template-columns: 5rem minmax(0, 1fr) minmax(0, 1.2fr);
+      align-items: baseline;
+      gap: var(--space-8);
+    }
+  }
+</style>

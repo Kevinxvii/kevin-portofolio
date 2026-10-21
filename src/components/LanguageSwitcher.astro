@@ -1,0 +1,67 @@
+---
+import { languages, type Lang } from '../i18n/ui';
+import { switchLangPath, useTranslations } from '../i18n/utils';
+
+interface Props {
+  current: Lang;
+}
+
+const { current } = Astro.props;
+const t = useTranslations(current);
+const codes = Object.keys(languages) as Lang[];
+---
+
+<nav class="lang-switch" aria-label={t('a11y.langSwitch')}>
+  <ul>
+    {
+      codes.map((code) => (
+        <li>
+          <a
+            href={switchLangPath(Astro.url.pathname, code)}
+            hreflang={code}
+            lang={code}
+            aria-label={languages[code].name}
+            aria-current={code === current ? 'page' : undefined}
+          >
+            {languages[code].code}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  .lang-switch ul {
+    display: flex;
+    gap: var(--space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid var(--color-line-strong);
+  }
+
+  .lang-switch a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding-inline: var(--space-2);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    color: var(--color-muted);
+    transition: color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+  }
+
+  .lang-switch a:hover {
+    color: var(--color-text);
+  }
+
+  .lang-switch a[aria-current='page'] {
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+</style>

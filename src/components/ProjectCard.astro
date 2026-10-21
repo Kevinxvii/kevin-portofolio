@@ -1,0 +1,224 @@
+---
+import type { Project } from '../data/projects';
+import type { Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+
+interface Props {
+  project: Project;
+  lang: Lang;
+}
+
+const { project, lang } = Astro.props;
+const t = useTranslations(lang);
+const isPlaceholder = project.status === 'placeholder';
+---
+
+<article class:list={['project', { 'project--placeholder': isPlaceholder }]} data-reveal>
+  <div class="project-visual">
+    {
+      project.image ? (
+        <img
+          src={project.image}
+          alt={project.imageAlt?.[lang] ?? ''}
+          width="1280"
+          height="800"
+          loading="lazy"
+          decoding="async"
+        />
+      ) : (
+        <div class="project-preview" aria-hidden="true">
+          <span class="mono">{t('projects.previewLabel')}</span>
+          <span class="project-preview__grid" />
+        </div>
+      )
+    }
+  </div>
+
+  <div class="project-body">
+    <p class="mono project-meta">
+      <span>{project.id}</span>
+      <span>{project.category[lang]}</span>
+    </p>
+
+    <h3 class="project-title">{project.title}</h3>
+    <p class="project-desc">{project.description[lang]}</p>
+
+    {
+      project.technologies.length > 0 && (
+        <ul class="tags" aria-label={t('projects.tech')}>
+          {project.technologies.map((tech) => (
+            <li class="mono">{tech}</li>
+          ))}
+        </ul>
+      )
+    }
+
+    {
+      isPlaceholder ? (
+        <p class="mono project-status">{t('projects.comingSoon')}</p>
+      ) : (
+        project.url && (
+          <a class="project-link" href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`${t('a11y.visitLive')} ${project.title}`}>
+            {t('projects.visit')} <span aria-hidden="true">↗</span>
+          </a>
+        )
+      )
+    }
+  </div>
+</article>
+
+<style>
+  .project {
+    display: grid;
+    gap: var(--space-6);
+    border: 1px solid var(--color-line);
+    background: var(--color-surface);
+    transition: border-color var(--dur-base) var(--ease-out);
+  }
+
+  .project:hover {
+    border-color: var(--color-line-strong);
+  }
+
+  .project-visual {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-bottom: 1px solid var(--color-line);
+    background: var(--color-surface-2);
+  }
+
+  .project-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform var(--dur-slow) var(--ease-out);
+  }
+
+  .project:hover .project-visual img {
+    transform: scale(1.03);
+  }
+
+  /* Honest CSS preview for projects without a screenshot. It shows no product UI. */
+  .project-preview {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    padding: var(--space-4);
+  }
+
+  .project-preview__grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--color-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+    background-size: 2.5rem 2.5rem;
+    opacity: 0.6;
+    transition: transform var(--dur-slow) var(--ease-out);
+  }
+
+  .project:hover .project-preview__grid {
+    transform: translate3d(-8px, -8px, 0);
+  }
+
+  .project-body {
+    display: grid;
+    gap: var(--space-4);
+    padding: 0 var(--space-6) var(--space-6);
+    align-content: start;
+  }
+
+  .project-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+  }
+
+  .project-meta span:first-child {
+    color: var(--color-accent);
+  }
+
+  .project-title {
+    font-size: var(--text-xl);
+  }
+
+  .project-desc {
+    color: var(--color-muted);
+    max-width: 58ch;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tags li {
+    padding: var(--space-1) var(--space-2);
+    border: 1px solid var(--color-line-strong);
+    color: var(--color-text);
+  }
+
+  .project-link {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 2.75rem;
+    font-weight: 600;
+    color: var(--color-accent);
+    text-decoration: none;
+    background-image: linear-gradient(var(--color-accent), var(--color-accent));
+    background-size: 0 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size var(--dur-base) var(--ease-out);
+  }
+
+  .project-link:hover {
+    background-size: 100% 1px;
+  }
+
+  .project-status {
+    color: var(--color-muted);
+  }
+
+  .project--placeholder {
+    border-style: dashed;
+  }
+
+  .project--placeholder .project-preview__grid {
+    opacity: 0.35;
+  }
+
+  @media (min-width: 860px) {
+    .project {
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      align-items: stretch;
+    }
+
+    .project-visual {
+      aspect-ratio: auto;
+      min-height: 100%;
+      border-bottom: 0;
+      border-right: 1px solid var(--color-line);
+    }
+
+    .project-body {
+      padding: var(--space-8);
+      align-content: center;
+    }
+
+    .project:nth-child(even) .project-visual {
+      order: 2;
+      border-right: 0;
+      border-left: 1px solid var(--color-line);
+    }
+  }
+</style>
