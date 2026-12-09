@@ -1,16 +1,16 @@
 /* Design tokens: the single source for color, type, space and motion. */
 :root {
   /* Color */
-  --color-bg: #111318;
-  --color-surface: #181b22;
-  --color-surface-2: #20242d;
-  --color-line: #2b303b;
-  --color-line-strong: #434a58;
-  --color-text: #f3f2ec;
-  --color-muted: #a6a9b3; /* ~7.5:1 on --color-bg */
-  --color-accent: #c6ff4d;
-  --color-accent-ink: #111318; /* text placed on the accent */
-  --color-focus: #c6ff4d;
+  --color-bg: #f6f3ee;
+  --color-surface: #ffffff;
+  --color-surface-2: #efeae2;
+  --color-line: #e4ded3;
+  --color-line-strong: #cdc5b6;
+  --color-text: #1b1a17;
+  --color-muted: #5b574f; /* ~6.5:1 on --color-bg */
+  --color-accent: #1f6f54; /* deep green, ~5.7:1 on --color-bg */
+  --color-accent-ink: #ffffff; /* text placed on the accent */
+  --color-focus: #1f6f54;
 
   /* Type */
   --font-display: 'Sora', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -39,7 +39,7 @@
   --container: 1200px;
 
   /* Shape & layers */
-  --radius: 2px; /* deliberately sharp: editorial, not card-based */
+  --radius: 14px;
   --header-h: 4.25rem;
 
   /* Motion */
@@ -50,7 +50,7 @@
   --dur-slow: 900ms;
 }
 
-/* Dark is the only theme; keep color-scheme honest for form controls and scrollbars. */
+/* Light is the only theme; keep color-scheme honest for form controls and scrollbars. */
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 }

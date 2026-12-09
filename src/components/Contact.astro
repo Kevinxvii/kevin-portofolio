@@ -89,6 +89,22 @@ const serviceTypes = [1, 2, 3] as const;
 </section>
 
 <style>
+  .contact {
+    /* Dark band for rhythm: re-scope the tokens so every child adapts. */
+    --color-bg: #16201b;
+    --color-surface: #1e2b25;
+    --color-text: #f6f3ee;
+    --color-muted: #b9c2bc;
+    --color-line: #2e3d35;
+    --color-line-strong: #4a5c52;
+    --color-accent: #7bd3a8;
+    --color-accent-ink: #0f1a15;
+    --color-focus: #7bd3a8;
+    background: var(--color-bg);
+    color: var(--color-text);
+    color-scheme: dark;
+  }
+
   .contact-main {
     display: grid;
     gap: var(--space-6);
@@ -152,7 +168,7 @@ const serviceTypes = [1, 2, 3] as const;
     background: var(--color-accent);
     color: var(--color-accent-ink);
     border: 0;
-    border-radius: var(--radius);
+    border-radius: 999px;
     font-weight: 700;
     font-size: var(--text-md);
     cursor: pointer;
