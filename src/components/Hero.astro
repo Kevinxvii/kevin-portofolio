@@ -9,6 +9,9 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
+const title = t('hero.title');
+const highlight = t('hero.highlight');
+const [before, after] = title.split(highlight);
 ---
 
 <section class="hero" id="top">
@@ -16,14 +19,15 @@ const t = useTranslations(lang);
     <div class="hero-copy">
       <p class="mono eyebrow" data-hero-in style="--d: 0ms">{t('hero.eyebrow')}</p>
       <h1 class="hero-title">
-        <span class="line" data-hero-in style="--d: 80ms">{t('hero.title')}</span>
+        <span class="line" data-hero-in style="--d: 80ms">{before}<mark class="hl">{highlight}</mark>{after}</span>
       </h1>
       <p class="hero-text" data-hero-in style="--d: 220ms">{t('hero.copy')}</p>
 
       <div class="hero-actions" data-hero-in style="--d: 320ms">
-        <a class="btn btn-primary" href="#projects">{t('hero.ctaProjects')} <span aria-hidden="true">→</span></a>
-        <a class="btn btn-ghost" href="#contact">{t('hero.ctaContact')}</a>
+        <a class="btn btn-primary" href="#contact">{t('hero.ctaContact')} <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="#projects">{t('hero.ctaProjects')}</a>
       </div>
+      <p class="hero-note mono" data-hero-in style="--d: 380ms">{t('hero.note')}</p>
     </div>
 
     <div class="hero-scene" aria-hidden="true" data-tilt data-hero-in style="--d: 200ms">
@@ -74,6 +78,21 @@ const t = useTranslations(lang);
     line-height: 0.95;
     letter-spacing: -0.045em;
     max-width: 14ch;
+  }
+
+  .hero-title .hl {
+    background: none;
+    color: inherit;
+    text-decoration: underline wavy var(--color-accent);
+    text-decoration-thickness: 0.07em;
+    text-underline-offset: 0.12em;
+    text-decoration-skip-ink: none;
+  }
+
+  .hero-note {
+    margin-top: var(--space-4);
+    font-size: var(--text-xs);
+    color: var(--color-muted);
   }
 
   .hero-title .line {
