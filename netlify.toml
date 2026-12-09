@@ -1,0 +1,5 @@
+[[redirects]]
+  from = "/"
+  to = "/it/"
+  status = 301
+  force = true
