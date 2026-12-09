@@ -1,5 +1,12 @@
+# Legacy /it/ URLs permanently redirect to the unprefixed Italian home.
 [[redirects]]
-  from = "/"
-  to = "/it/"
+  from = "/it"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/it/*"
+  to = "/:splat"
   status = 301
   force = true

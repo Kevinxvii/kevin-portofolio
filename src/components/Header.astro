@@ -1,7 +1,7 @@
 ---
 import { site } from '../config/site';
 import type { Lang } from '../i18n/ui';
-import { useTranslations } from '../i18n/utils';
+import { localePath, useTranslations } from '../i18n/utils';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 
 interface Props {
@@ -14,7 +14,7 @@ const t = useTranslations(lang);
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href={`/${lang}/`} aria-label={t('a11y.home')}>
+    <a class="brand" href={localePath(lang)} aria-label={t('a11y.home')}>
       <span class="brand-mark" aria-hidden="true">{site.brand}</span>
       <span class="brand-name">{site.name}</span>
     </a>

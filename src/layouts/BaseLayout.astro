@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import { site } from '../config/site';
-import { languages, defaultLang, ui, type Lang } from '../i18n/ui';
+import { languages, ui, type Lang } from '../i18n/ui';
 import { switchLangPath, useTranslations } from '../i18n/utils';
 
 interface Props {
@@ -42,7 +42,7 @@ const languageCodes = Object.keys(languages) as Lang[];
         />
       ))
     }
-    <link rel="alternate" hreflang="x-default" href={new URL(`/${defaultLang}/`, Astro.site)} />
+    <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site)} />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
