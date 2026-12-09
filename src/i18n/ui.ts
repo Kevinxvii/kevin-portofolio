@@ -83,7 +83,7 @@ const it = {
   'about.eyebrow': 'Chi sono',
   'about.title': 'Design e tecnologia, nello stesso progetto.',
   'about.p1':
-    'Mi interessa l’intersezione tra design e tecnologia: costruire esperienze digitali utili, che le persone capiscono e usano volentieri.',
+    'Sono Kevin Kulejmani, sviluppatore web freelance in Italia. Mi interessa l’intersezione tra design e tecnologia: costruire esperienze digitali utili, che le persone capiscono e usano volentieri.',
   'about.p2':
     'Presto molta attenzione ai dettagli dell’interfaccia e al comportamento su ogni dispositivo. Spaziature, tipografia, responsive e prestazioni fanno parte del lavoro, non di una rifinitura finale.',
   'about.p3':
@@ -200,7 +200,7 @@ const en = {
   'about.eyebrow': 'About',
   'about.title': 'Design and technology, in the same project.',
   'about.p1':
-    'I’m interested in where design and technology meet: building useful digital experiences that people understand and enjoy using.',
+    'I’m Kevin Kulejmani, a freelance web developer based in Italy. I’m interested in where design and technology meet: building useful digital experiences that people understand and enjoy using.',
   'about.p2':
     'I pay close attention to interface details and how things behave on every device. Spacing, typography, responsiveness and performance are part of the work, not a final polish.',
   'about.p3':
