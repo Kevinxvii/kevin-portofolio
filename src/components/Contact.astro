@@ -10,11 +10,13 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 
+// Only show profiles that actually exist; no public placeholders.
 const links = [
   { label: t('contact.github'), href: site.github },
   { label: t('contact.linkedin'), href: site.linkedin },
   { label: t('contact.fiverr'), href: site.fiverr },
-];
+].filter((link): link is { label: string; href: string } => Boolean(link.href));
+const serviceTypes = [1, 2, 3] as const;
 ---
 
 <section class="section contact" id="contact" aria-labelledby="contact-title">
@@ -24,28 +26,61 @@ const links = [
       <h2 class="contact-title" id="contact-title">{t('contact.title')}</h2>
       <p class="section-intro">{t('contact.copy')}</p>
 
-      <a class="contact-cta" href={`mailto:${site.email}`}>
-        <span>{t('contact.cta')}</span>
-        <span class="contact-email mono">{site.email}</span>
-        <span aria-hidden="true" class="contact-arrow">→</span>
-      </a>
+      <form
+        class="contact-form"
+        name="contact"
+        method="POST"
+        data-netlify="true"
+        netlify-honeypot="bot-field"
+        data-ok={t('contact.form.ok')}
+        data-error={t('contact.form.error')}
+        data-sending={t('contact.form.sending')}
+      >
+        <input type="hidden" name="form-name" value="contact" />
+        <input type="hidden" name="language" value={lang} />
+        <p class="hp" aria-hidden="true">
+          <label>Do not fill: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+        </p>
+
+        <div class="field">
+          <label for="cf-name">{t('contact.form.name')}</label>
+          <input id="cf-name" name="name" type="text" autocomplete="name" required />
+        </div>
+        <div class="field">
+          <label for="cf-email">{t('contact.form.email')}</label>
+          <input id="cf-email" name="email" type="email" autocomplete="email" required />
+        </div>
+        <div class="field">
+          <label for="cf-type">{t('contact.form.type')}</label>
+          <select id="cf-type" name="type">
+            {serviceTypes.map((n) => <option>{t(`services.${n}.title`)}</option>)}
+            <option>{t('contact.form.other')}</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cf-message">{t('contact.form.message')}</label>
+          <textarea id="cf-message" name="message" rows="5" required></textarea>
+        </div>
+
+        <button class="contact-submit" type="submit">
+          <span>{t('contact.form.send')}</span>
+          <span aria-hidden="true">→</span>
+        </button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+        <p class="contact-alt">
+          {t('contact.or')} <a class="mono" href={`mailto:${site.email}`}>{site.email}</a>
+        </p>
+      </form>
     </div>
 
     <ul class="contact-links" data-reveal>
       {
         links.map((link) => (
           <li>
-            {link.href ? (
-              <a href={link.href} target="_blank" rel="noopener noreferrer">
-                <span class="mono">{link.label}</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            ) : (
-              <span class="contact-pending" aria-disabled="true">
-                <span class="mono">{link.label}</span>
-                <span class="mono">{t('contact.pending')}</span>
-              </span>
-            )}
+            <a href={link.href} target="_blank" rel="noopener noreferrer">
+              <span class="mono">{link.label}</span>
+              <span aria-hidden="true">↗</span>
+            </a>
           </li>
         ))
       }
@@ -65,40 +100,93 @@ const links = [
     max-width: 14ch;
   }
 
-  .contact-cta {
+  .contact-form {
     display: grid;
-    grid-template-columns: 1fr auto;
-    gap: var(--space-2) var(--space-4);
-    align-items: center;
-    margin-top: var(--space-8);
-    padding: var(--space-6);
-    background: var(--color-accent);
-    color: var(--color-accent-ink);
-    font-weight: 700;
-    font-size: var(--text-lg);
-    text-decoration: none;
-    transition: transform var(--dur-fast) var(--ease-out);
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+    max-width: 36rem;
   }
 
-  .contact-cta:hover {
+  .hp {
+    position: absolute;
+    left: -9999px;
+  }
+
+  .field {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .field label {
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    min-height: 3rem;
+    padding: var(--space-3) var(--space-4);
+    background: var(--color-surface);
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius);
+  }
+
+  .field textarea {
+    resize: vertical;
+  }
+
+  .field input:focus-visible,
+  .field select:focus-visible,
+  .field textarea:focus-visible {
+    border-color: var(--color-accent);
+  }
+
+  .contact-submit {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 3.5rem;
+    padding: var(--space-3) var(--space-6);
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+    border: 0;
+    border-radius: var(--radius);
+    font-weight: 700;
+    font-size: var(--text-md);
+    cursor: pointer;
+    transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+  }
+
+  .contact-submit:hover {
     transform: translate(-3px, -3px);
     box-shadow: 6px 6px 0 var(--color-line-strong);
   }
 
-  .contact-cta:active {
-    transform: translate(0, 0);
+  .contact-submit:disabled {
+    opacity: 0.6;
+    cursor: progress;
+    transform: none;
+    box-shadow: none;
   }
 
-  .contact-email {
-    grid-column: 1 / -1;
-    color: var(--color-accent-ink);
-    font-size: var(--text-xs);
-    word-break: break-all;
+  .form-status:empty {
+    display: none;
   }
 
-  .contact-arrow {
-    font-size: var(--text-xl);
-    line-height: 1;
+  .form-status {
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--color-line-strong);
+  }
+
+  .contact-alt {
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+
+  .contact-alt a {
+    color: var(--color-text);
   }
 
   .contact-links {
@@ -113,8 +201,7 @@ const links = [
     border-bottom: 1px solid var(--color-line);
   }
 
-  .contact-links a,
-  .contact-pending {
+  .contact-links a {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -128,22 +215,40 @@ const links = [
     color: var(--color-accent);
   }
 
-  .contact-pending {
-    color: var(--color-muted);
-  }
-
-  .contact-pending > span:last-child {
-    font-size: var(--text-xs);
-    opacity: 0.8;
-  }
-
   @media (min-width: 860px) {
     .contact-main {
       grid-template-columns: minmax(0, 1fr);
     }
 
-    .contact-cta {
-      max-width: 36rem;
-    }
   }
 </style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('.contact-form');
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const status = form.querySelector<HTMLElement>('.form-status');
+    const button = form.querySelector<HTMLButtonElement>('.contact-submit');
+    if (!status || !button) return;
+
+    button.disabled = true;
+    status.textContent = form.dataset.sending ?? '';
+
+    try {
+      const body = new URLSearchParams(new FormData(form) as unknown as Record<string, string>);
+      const res = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: body.toString(),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      form.reset();
+      status.textContent = form.dataset.ok ?? '';
+    } catch {
+      status.textContent = form.dataset.error ?? '';
+    } finally {
+      button.disabled = false;
+    }
+  });
+</script>

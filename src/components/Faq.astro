@@ -1,0 +1,90 @@
+---
+import type { Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const items = [1, 2, 3, 4] as const;
+---
+
+<section class="section" id="faq" aria-labelledby="faq-title">
+  <div class="container faq">
+    <header data-reveal>
+      <p class="mono eyebrow">{t('faq.eyebrow')}</p>
+      <h2 class="section-title" id="faq-title">{t('faq.title')}</h2>
+    </header>
+
+    <div class="faq-list" data-reveal>
+      {
+        items.map((n) => (
+          <details>
+            <summary>{t(`faq.q${n}`)}</summary>
+            <p>{t(`faq.a${n}`)}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq {
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  .faq-list {
+    border-top: 1px solid var(--color-line);
+  }
+
+  details {
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-4);
+    min-height: 3.5rem;
+    padding-block: var(--space-3);
+    font-weight: 600;
+    font-size: var(--text-md);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::after {
+    content: '+';
+    flex: none;
+    font-family: var(--font-mono);
+    color: var(--color-accent);
+    font-size: var(--text-lg);
+    transition: rotate var(--dur-fast) var(--ease-out);
+  }
+
+  details[open] summary::after {
+    rotate: 45deg;
+  }
+
+  details p {
+    padding-bottom: var(--space-4);
+    max-width: 60ch;
+    color: var(--color-muted);
+  }
+
+  @media (min-width: 860px) {
+    .faq {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+      gap: var(--space-16);
+    }
+  }
+</style>
