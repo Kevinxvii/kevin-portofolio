@@ -1,3 +1,10 @@
+# Redirect the old Netlify subdomain to the custom domain.
+[[redirects]]
+  from = "https://kevin-kulejmani-portfolio.netlify.app/*"
+  to = "https://kulcode.it/:splat"
+  status = 301
+  force = true
+
 # Legacy /it/ URLs permanently redirect to the unprefixed Italian home.
 [[redirects]]
   from = "/it"
